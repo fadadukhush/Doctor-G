@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Ji | Symptom chat</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="chat.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./chat.html"><span class="brand-mark" aria-hidden="true">+</span> Doctor Ji</a>
+      <a class="about-link" href="./">Medication catalog ↗</a>
+    </div>
+  </header>
+  <main class="wrap chat-layout">
+    <section class="chat-intro">
+      <h1>Symptom <em>chat.</em></h1>
+      <p>Describe what you’re feeling. Doctor Ji will ask a few questions and share relevant health information.</p>
+      <p class="chat-note">Educational prototype. A clinician can diagnose a condition and prescribe treatment.</p>
+    </section>
+    <section class="chat-panel" aria-label="Chat with Doctor Ji">
+      <header class="chat-header">
+        <strong>Doctor Ji</strong>
+        <button class="chat-choice" id="restart" type="button">New chat</button>
+      </header>
+      <div class="chat-log" id="messages" role="log" aria-label="Conversation"></div>
+      <div class="chat-options" id="choices" aria-label="Quick replies"></div>
+      <form id="chat-form" class="chat-form">
+        <label for="message" class="sr-only">Your message</label>
+        <input id="message" placeholder="Describe your symptoms…" autocomplete="off" maxlength="1000" required>
+        <button type="submit">Send <span aria-hidden="true">↑</span></button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

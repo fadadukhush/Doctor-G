@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>Doctor Ji | Medication explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">+</span> Doctor Ji</a>
+      <a class="about-link" href="./chat.html">Symptom chat <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <h1 id="page-title">Medication<br><em>explorer.</em></h1>
+        <p>Browse the Doctor Ji medication catalog by condition and open reference pages to learn more.</p>
+        <form id="search">
+          <label class="sr-only" for="condition">Condition name</label>
+          <div class="search-box">
+            <input type="search" id="condition" placeholder="Enter a condition, e.g. acne" list="conditions" required>
+            <datalist id="conditions"></datalist>
+            <button type="submit">Search <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <div class="examples" aria-label="Example conditions">
+          <span>Try</span>
+          <button type="button" data-query="acne">Acne</button>
+          <button type="button" data-query="allergies">Allergies</button>
+          <button type="button" data-query="migraine">Migraine</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><div class="art-cross"></div></div>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <header class="results-header">
+        <div>
+          <p class="eyebrow">CATALOG RESULTS</p>
+          <h2 id="results-title">Acne</h2>
+        </div>
+        <div class="filter">
+          <label for="access">Availability</label>
+          <select id="access">
+            <option value="">All entries</option>
+            <option value="rx">Prescription</option>
+            <option value="otc">Over the counter</option>
+          </select>
+        </div>
+      </header>
+      <p id="status" role="status">Loading catalog…</p>
+      <ul id="result-list" class="result-list"></ul>
+      <button type="button" id="more" class="more" hidden>Show more</button>
+    </section>
+    <footer id="about">
+      <h2>About the catalog</h2>
+      <p>Entries come from the Doctor Ji project dataset and are listed alphabetically within each condition. Availability labels are taken from the dataset and may vary by location.</p>
+      <p>For reference only. Ask a qualified clinician or pharmacist about treatment choices.</p>
+    </footer>
+  </main>
+</body>
+</html>
